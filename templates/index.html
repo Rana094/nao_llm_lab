@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bangla Voice Controlled NAO Robot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline Bangla voice interface</p>
+          <h1>Bangla Voice Controlled NAO Robot</h1>
+          <p class="subtitle">
+            Press and hold the button, speak a Bangla command, release it, and the app will transcribe,
+            translate, and send the command to your NAO robot.
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="card recorder-card">
+          <div class="status-row">
+            <span id="statusBadge" class="status-badge idle">Ready</span>
+            <span id="robotConnectionBadge" class="status-badge disconnected">🔴 Disconnected</span>
+          </div>
+          <div class="status-row">
+            <span id="statusText">Hold the button and speak clearly.</span>
+          </div>
+
+          <button id="pushTalkButton" class="push-button" type="button">
+            <span class="button-icon">🎤</span>
+            <span class="button-label">Push to Talk</span>
+          </button>
+
+          <div class="upload-row" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <label for="audioFileInput" style="font-size: 0.95rem; color: #5f6b7a;">Or upload an audio file if your phone browser cannot record</label>
+            <input id="audioFileInput" type="file" accept=".wav,.ogg,.mp3,.m4a,.webm" />
+            <button id="uploadAudioButton" type="button" style="padding: 10px 14px; border: 0; border-radius: 999px; background: #1f4ed8; color: white; cursor: pointer;">
+              Upload audio
+            </button>
+          </div>
+
+          <p class="helper-text">
+            Works on desktop and mobile. Start recording by pressing the button and stop by releasing it, or upload a saved audio file instead.
+          </p>
+        </section>
+
+        <section class="card camera-card">
+          <h2>Robot Camera Feed</h2>
+          <div class="camera-frame">
+            <iframe id="cameraFrame" src="/camera-feed" title="Robot camera feed" frameborder="0" sandbox="allow-same-origin allow-scripts allow-popups" loading="lazy"></iframe>
+            <p class="camera-hint">If your NAO camera is not configured, this section will remain blank.</p>
+          </div>
+        </section>
+
+        <section class="card results-card">
+          <h2>Result</h2>
+          <div class="result-grid">
+            <div class="result-item">
+              <h3>Recognized Bangla</h3>
+              <p id="banglaResult">—</p>
+            </div>
+            <div class="result-item">
+              <h3>English Translation</h3>
+              <p id="englishResult">—</p>
+            </div>
+            <div class="result-item">
+              <h3>Detected Command</h3>
+              <p id="commandResult">—</p>
+            </div>
+            <div class="result-item">
+              <h3>Robot Action Status</h3>
+              <p id="robotResult">—</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card logs-card">
+          <h2>Command History</h2>
+          <ul id="commandLog" class="command-log">
+            <li class="command-log-item">No commands yet.</li>
+          </ul>
+        </section>
+
+        <section class="card guide-card">
+          <h2>Command Guide</h2>
+          <ul class="command-list">
+            <li><strong>বসো</strong> → sit</li>
+            <li><strong>দাঁড়াও</strong> → stand</li>
+            <li><strong>হ্যালো</strong> → hello</li>
+            <li><strong>তোমার নাম কি</strong> → name</li>
+            <li><strong>সামনে যাও</strong> → walk_forward</li>
+            <li><strong>বামে ঘুরো</strong> → turn_left</li>
+            <li><strong>ডানে ঘুরো</strong> → turn_right</li>
+            <li><strong>হাত নাড়াও</strong> → right_hand</li>
+            <li><strong>ঘুমাও</strong> → rest</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
